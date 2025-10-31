@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="center-box">
+    <div class="brand">
+      <h1>Create Account</h1>
+      <p>Sign up to start using the Password Manager</p>
+    </div>
+    <form method="post" action="{{ url_for('register') }}" class="auth-form">
+      <label>Email Address</label>
+      <input type="email" name="email" required>
+      <label>Password</label>
+      <input type="password" name="password" required>
+      <div class="buttons">
+        <button type="submit" class="btn primary">Register</button>
+        <a class="btn outline" href="{{ url_for('login') }}">Back to login</a>
+      </div>
+    </form>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+        {% for category, msg in messages %}
+          <li class="{{ category }}">{{ msg }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+  </div>
+</body>
+</html>

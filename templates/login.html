@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Login - Password Manager</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="center-box">
+    <div class="brand">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" style="height:36px;">
+      <h1>Welcome Back!</h1>
+      <p>Please Log in to your account.</p>
+    </div>
+    <form method="post" action="{{ url_for('login') }}" class="auth-form">
+      <label>Email Address</label>
+      <input type="email" name="email" required value="">
+      <label>Password</label>
+      <input type="password" name="password" required>
+      <div class="row-between">
+        <label class="small"><input type="checkbox" name="remember"> Remember me</label>
+        <a class="small link" href="{{ url_for('forgot') }}">Forgot password?</a>
+      </div>
+      <div class="buttons">
+        <button type="submit" class="btn primary">Login</button>
+        <a class="btn outline" href="{{ url_for('register') }}">Create account</a>
+      </div>
+    </form>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+        {% for category, msg in messages %}
+          <li class="{{ category }}">{{ msg }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+  </div>
+</body>
+</html>

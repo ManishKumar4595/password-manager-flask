@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Forgot Password</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="center-box">
+    <div class="brand"><h1>Forgot Password</h1></div>
+
+    {% if not show_captcha %}
+      <!-- ask for email first -->
+      <form method="post" action="{{ url_for('forgot') }}" class="auth-form">
+        <label>Enter your account email</label>
+        <input type="email" name="email" required>
+        <div class="buttons">
+          <button type="submit" class="btn primary">Generate 4-digit image</button>
+          <a class="btn outline" href="{{ url_for('login') }}">Back to login</a>
+        </div>
+      </form>
+    {% else %}
+      <!-- show captcha image + code input + new password -->
+      <div class="captcha-box">
+        <img src="{{ url_for('captcha_image') }}" alt="captcha">
+      </div>
+      <form method="post" action="{{ url_for('reset_password') }}" class="auth-form">
+        <label>Enter code from image</label>
+        <input type="text" name="code" maxlength="4" required placeholder="4 digits">
+        <label>New Password</label>
+        <input type="password" name="new_password" required>
+        <div class="buttons">
+          <button type="submit" class="btn primary">Reset Password</button>
+          <a class="btn outline" href="{{ url_for('login') }}">Cancel</a>
+        </div>
+      </form>
+    {% endif %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+        {% for category, msg in messages %}
+          <li class="{{ category }}">{{ msg }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+  </div>
+</body>
+</html>

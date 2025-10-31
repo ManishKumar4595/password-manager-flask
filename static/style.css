@@ -1,0 +1,51 @@
+/* general */
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background:#f7f7f9; margin:0; padding:0; color:#222; }
+
+/* center box for login/register */
+.center-box{
+  width:420px;
+  margin:60px auto;
+  background: #fff;
+  border-radius:10px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  padding:28px;
+  text-align:left;
+}
+.brand { text-align:center; margin-bottom:10px; }
+.brand h1 { margin:6px 0 0; font-size:24px; color:#322244; }
+.brand p { margin:4px 0 10px; color:#666; font-size:14px; }
+
+/* form */
+.auth-form label{ display:block; font-size:13px; margin-top:10px; color:#444; }
+.auth-form input[type="email"],
+.auth-form input[type="password"],
+.auth-form input[type="text"]{
+  width:100%; padding:10px 12px; margin-top:6px; border:1px solid #ddd; border-radius:6px; box-sizing:border-box;
+}
+.row-between{ display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+.small{ font-size:13px; color:#555; }
+.link{ color:#d23c6a; text-decoration:none; }
+
+/* buttons */
+.btn{ display:inline-block; padding:10px 14px; border-radius:8px; border:none; cursor:pointer; text-decoration:none; text-align:center; }
+.btn.primary{ background:#0a7a5b; color:white; }
+.btn.outline{ background:transparent; border:1px solid #0a7a5b; color:#0a7a5b; margin-left:8px; }
+.buttons{ margin-top:16px; display:flex; gap:8px; justify-content:center; }
+.flashes{ list-style:none; padding:0; margin-top:14px; }
+.flashes li{ padding:8px 10px; border-radius:6px; margin-bottom:6px; font-size:13px; }
+.success{ background:#e6ffef; color:#06633a; border:1px solid #c7efd6; }
+.danger{ background:#ffe9e9; color:#7a1b1b; border:1px solid #f0c8c8; }
+.info{ background:#eef6ff; color:#153b60; border:1px solid #d3e7ff; }
+
+/* dashboard topbar */
+.topbar{ background:#6b1f70; color:white; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; }
+.topbar .right { display:flex; gap:10px; align-items:center; }
+.topbar .email{ opacity:0.9; font-size:14px; }
+
+/* rest */
+.container{ padding:20px; }
+.form-row input{ padding:8px; margin:6px; }
+.form-row .btn{ padding:8px 10px; margin:6px; }
+.list{ margin-top:20px; background:white; padding:10px; border:1px solid #ddd; min-height:200px; border-radius:6px; }
+.captcha-box{ text-align:center; margin:10px 0 14px; }
+.captcha-box img{ border:1px solid #ddd; border-radius:6px; }
